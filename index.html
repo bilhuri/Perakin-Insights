@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PERAKIN INSIGHTS | Intelijen Finansial Premium</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0a0a0a;
+            --card-bg: #141414;
+            --text-main: #e0e0e0;
+            --silver: #A8A8A8;
+            --gold: #D4AF37;
+            --accent: #222;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        .premium-title { font-family: 'Playfair Display', serif; }
+
+        .silver-gradient {
+            background: linear-gradient(90deg, #707070, #A8A8A8, #707070);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .article-card {
+            background: var(--card-bg);
+            border: 1px solid var(--accent);
+            transition: all 0.3s ease;
+        }
+
+        .article-card:hover {
+            border-color: var(--silver);
+            transform: translateY(-5px);
+        }
+
+        .content-body p {
+            margin-bottom: 1.8rem;
+            line-height: 1.9;
+            font-size: 1.15rem;
+            color: #d1d1d1;
+            text-align: justify;
+        }
+
+        .content-body h2 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-top: 3.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--gold);
+            border-left: 5px solid var(--silver);
+            padding-left: 1rem;
+        }
+
+        .content-body h3 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-top: 2.5rem;
+            margin-bottom: 1.2rem;
+            color: #fff;
+        }
+
+        .content-body blockquote {
+            border-left: 4px solid var(--gold);
+            padding: 2rem;
+            font-style: italic;
+            margin: 3rem 0;
+            color: #bbb;
+            background: rgba(212, 175, 55, 0.05);
+            font-size: 1.25rem;
+        }
+
+        .sticky-nav {
+            backdrop-filter: blur(15px);
+            background: rgba(10, 10, 10, 0.85);
+        }
+
+        .search-input {
+            background: #1a1a1a;
+            border: 1px solid #333;
+            color: white;
+        }
+
+        #loadMoreBtn {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid var(--gold);
+        }
+
+        #loadMoreBtn:hover {
+            background: var(--gold);
+            color: black;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+        }
+
+        .category-tag {
+            font-size: 10px;
+            letter-spacing: 0.1em;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 4px 12px;
+            border-radius: 4px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="sticky top-0 z-50 border-b border-white/10 sticky-nav px-4 py-4">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-3 cursor-pointer" onclick="router.home()">
+                <div class="w-12 h-12 bg-gradient-to-br from-gray-300 to-gray-700 rounded-lg flex items-center justify-center font-black text-black text-xl">PI</div>
+                <h1 class="text-3xl font-bold tracking-tighter premium-title uppercase">PERAKIN <span class="silver-gradient">INSIGHTS</span></h1>
+            </div>
+            
+            <div class="flex items-center gap-6 w-full md:w-auto">
+                <div class="relative w-full md:w-80">
+                    <input type="text" id="searchInput" onkeyup="handleSearch()" placeholder="Akses intelijen..." class="search-input w-full px-5 py-3 rounded-full text-sm pl-12 focus:ring-2 focus:ring-gold/50 outline-none transition-all">
+                    <i data-lucide="search" class="absolute left-4 top-3.5 w-5 h-5 text-gray-500"></i>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header id="heroSection" class="relative py-28 px-4 border-b border-white/5 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-zinc-900 via-black to-black">
+        <div class="max-w-5xl mx-auto text-center relative z-10">
+            <span class="text-gold text-sm font-black tracking-[0.5em] uppercase mb-6 block opacity-80">Institutional Grade Intelligence</span>
+            <h2 class="text-5xl md:text-8xl font-black mb-8 leading-[1.1] tracking-tight">Kedaulatan Moneter Dimulai dari <span class="silver-gradient">Aset Fisik.</span></h2>
+            <p class="text-gray-400 text-xl md:text-2xl max-w-3xl mx-auto leading-relaxed font-light">Eksplorasi mendalam mengenai kejatuhan sistem fiat, geopolitik perak, dan strategi pengamanan kekayaan lintas generasi.</p>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="max-w-7xl mx-auto px-6 py-16">
+        
+        <!-- HOME VIEW -->
+        <div id="homeView">
+            <div class="flex flex-col md:flex-row items-center justify-between mb-12 border-b border-white/10 pb-6 gap-6">
+                <h3 class="text-2xl font-bold flex items-center gap-3 uppercase tracking-tighter"><i data-lucide="shield-check" class="text-gold w-8 h-8"></i> Arsip Intelijen</h3>
+                <div id="categoryFilter" class="flex gap-6 text-xs font-black text-gray-500 overflow-x-auto whitespace-nowrap pb-2">
+                    <button onclick="filterCategory('all')" class="hover:text-white transition uppercase">SEMUA BERKAS</button>
+                    <button onclick="filterCategory('moneter')" class="hover:text-white transition uppercase">TEORI MONETER</button>
+                    <button onclick="filterCategory('perak')" class="hover:text-white transition uppercase">ANALISIS PERAK</button>
+                    <button onclick="filterCategory('sejarah')" class="hover:text-white transition uppercase">KRONIK SEJARAH</button>
+                </div>
+            </div>
+            
+            <div id="newsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                <!-- Data artikel masuk di sini -->
+            </div>
+
+            <div id="loadMoreContainer" class="mt-20 text-center">
+                <button id="loadMoreBtn" onclick="loadMore()" class="group px-12 py-5 rounded-full text-gold font-black uppercase tracking-[0.2em] text-sm inline-flex items-center gap-3 transition-all">
+                    Akses Arsip Lebih Dalam <i data-lucide="lock-open" class="w-4 h-4 group-hover:rotate-12 transition-transform"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- ARTICLE VIEW -->
+        <div id="articleView" class="hidden max-w-4xl mx-auto animate-in fade-in slide-in-from-bottom-10 duration-700">
+            <button onclick="router.home()" class="flex items-center gap-3 text-gray-500 hover:text-gold mb-12 group font-bold tracking-widest text-sm uppercase">
+                <i data-lucide="chevron-left" class="w-6 h-6 group-hover:-translate-x-2 transition-transform"></i> Terminal Utama
+            </button>
+            <article id="articleContent" class="content-body">
+                <!-- Konten dinamis -->
+            </article>
+            
+            <div class="mt-24 p-12 border border-gold/20 bg-gradient-to-b from-gold/5 to-transparent rounded-3xl text-center">
+                <h4 class="text-3xl font-black mb-6 uppercase tracking-tight">Amankan Posisi Anda Sekarang</h4>
+                <p class="text-gray-400 text-lg mb-8 max-w-2xl mx-auto">Sistem keuangan saat ini sedang menuju titik jenuh. Konsultasikan portofolio perak fisik Anda secara rahasia dengan jaringan PERAKIN.</p>
+                <div class="flex flex-col sm:flex-row justify-center gap-4">
+                    <a href="https://wa.me/6289512241234" target="_blank" class="inline-flex items-center justify-center gap-3 bg-green-600 hover:bg-green-500 text-white font-black py-5 px-10 rounded-xl transition-all shadow-2xl shadow-green-900/40 uppercase tracking-widest">
+                        <i data-lucide="message-square"></i> Hubungi Desk Perakin
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="border-t border-white/5 py-20 mt-32 px-6">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-12 text-center md:text-left">
+            <div>
+                <h2 class="text-3xl font-black premium-title">PERAKIN <span class="silver-gradient">INSIGHTS</span></h2>
+                <p class="text-gray-500 text-sm mt-4 font-medium tracking-wide">© 2026 PERAKIN. Dari Perakin untuk Indonesia.</p>
+            </div>
+            <div class="flex gap-8">
+                <a href="https://perakin45460.store.link/" class="text-gold font-black border-b border-gold/30 hover:border-gold transition-all uppercase tracking-widest text-sm">KATALOG FISIK</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const ARTICLES_CONTENT = {
+            1: `<h2>Guncangan Global: 1 Januari 2026</h2>
+                <p>Dunia keuangan baru saja terbangun dalam sebuah mimpi buruk yang telah diprediksi oleh para analis independen selama satu dekade terakhir. Tepat pada 1 Januari 2026, Beijing mengeluarkan memo internal yang bocor ke publik: penghentian total ekspor perak murni demi "keamanan teknologi nasional". Langkah ini segera diikuti oleh lonjakan harga premi fisik yang mencapai 300% di pasar gelap London dan New York.</p>
+                <h3>Geopolitik Energi dan Logam</h3>
+                <p>Perak bukan lagi sekadar logam untuk perhiasan atau alat makan. Di tahun 2026, perak adalah "minyak baru". Tanpa perak, revolusi panel surya yang digadang-gadang oleh negara-negara Barat akan berhenti total. China, yang menguasai kapasitas pemurnian perak global sebesar 65%, menyadari bahwa mereka tidak lagi membutuhkan Dollar AS yang daya belinya terus tergerus. Mereka menginginkan komoditas nyata untuk mendukung industri super-konduktor dan sistem kecerdasan buatan mereka.</p>
+                <h3>Kematian Pasar Kertas</h3>
+                <p>Selama bertahun-tahun, COMEX dan LBMA melakukan praktik rekayasa harga melalui kontrak berjangka (futures) yang tidak didukung oleh fisik. Rasio klaim kertas terhadap perak fisik di gudang telah mencapai 400:1. Artinya, ada 400 orang yang mengira mereka memiliki satu ons perak, padahal fisiknya hanya satu. Ketika China menutup keran pasokan, para pemegang kontrak kertas mulai panik dan meminta pengiriman fisik—yang tentu saja tidak ada. Ini adalah skakmat bagi sistem finansial Barat.</p>
+                <blockquote>"Hanya mereka yang memegang fisik di tangan sendiri yang akan selamat dari badai likuiditas ini."</blockquote>
+                <h3>Dampaknya Bagi Indonesia</h3>
+                <p>Indonesia, sebagai salah satu produsen komoditas, seharusnya berada di posisi yang menguntungkan. Namun, karena mayoritas penambangan dikuasai korporasi asing, masyarakat lokal tetap rentan jika tidak memiliki aset di tangan sendiri. PERAKIN menyarankan akumulasi segera koin dan batangan lokal sebelum harga domestik ikut terkatrol oleh volatilitas global yang tidak terkendali.</p>`,
+            
+            2: `<h2>Anatomi Kebohongan: Sistem Fiat</h2>
+                <p>Sistem uang fiat (kertas) adalah eksperimen moneter terbesar yang pernah dilakukan oleh umat manusia, dan seperti semua eksperimen tanpa landasan nyata lainnya, ia menuju kegagalan total. Sejak tahun 1971, uang tidak lagi menjadi penyimpan nilai (store of value), melainkan sekadar alat transfer kekayaan dari rakyat ke elit perbankan melalui mekanisme inflasi.</p>
+                <h3>Siklus Penciptaan Hutang</h3>
+                <p>Ketika Anda mendengar bank sentral melakukan "Quantitative Easing", itu adalah istilah teknokratis untuk mencetak uang dari ketiadaan. Setiap Rupiah atau Dollar baru yang masuk ke sistem mengurangi daya beli dari Rupiah yang sudah ada di tabungan Anda. Ini adalah pencurian tanpa kekerasan. Uang fiat diciptakan sebagai hutang; setiap unit uang yang ada memiliki beban bunga yang harus dibayar. Ini adalah sistem yang secara matematis tidak mungkin untuk melunasi hutang global karena jumlah hutang selalu lebih besar daripada jumlah uang yang tersedia.</p>
+                <h3>Ilusi Nilai Nominal</h3>
+                <p>Kebanyakan orang terjebak dalam angka nominal. Mereka merasa kaya karena saldo bank mereka bertambah, tanpa menyadari bahwa jumlah barang yang bisa dibeli dengan saldo tersebut terus berkurang. Perak memberikan kontras yang tajam. Perak memiliki biaya produksi (cost of production)—energi, waktu, dan keringat manusia. Anda tidak bisa mencetak perak dengan menekan tombol komputer.</p>
+                <blockquote>"Uang kertas akhirnya kembali ke nilai intrinsiknya—yaitu nol." - Voltaire</blockquote>
+                <h3>Melepaskan Diri dari Matriks</h3>
+                <p>Literasi finansial sejati adalah memahami perbedaan antara mata uang (currency) dan uang (money). Mata uang adalah alat tukar sementara; uang adalah aset abadi. Dengan memindahkan sebagian kekayaan ke perak fisik, Anda secara teknis "keluar" dari sistem hutang dan masuk ke dalam sistem kekayaan sejati yang tidak bisa didevaluasi oleh kebijakan politik manapun.</p>`,
+
+            3: `<h2>Misteri 15 Agustus 1971</h2>
+                <p>Nixon Shock bukan sekadar peristiwa ekonomi; itu adalah pengkhianatan moral skala global. Pada hari itu, Presiden Richard Nixon menutup "jendela emas", yang secara efektif menghapus batasan terakhir bagi pemerintah untuk mencetak uang tanpa batas. Sejak saat itu, dunia masuk ke dalam era kegelapan moneter di mana spekulasi lebih dihargai daripada produksi nyata.</p>
+                <h3>Runtuhnya Perjanjian Bretton Woods</h3>
+                <p>Setelah Perang Dunia II, dunia setuju bahwa Dollar AS akan didukung oleh emas, dan semua mata uang lain akan didukung oleh Dollar. Namun, biaya Perang Vietnam dan program sosial "Great Society" memaksa AS mencetak lebih banyak Dollar daripada emas yang mereka miliki. Ketika negara-negara seperti Prancis mulai menukar Dollar mereka kembali ke emas fisik, AS memilih untuk melanggar janjinya.</p>
+                <h3>Dampak Terhadap Masyarakat Menengah</h3>
+                <p>Sejak 1971, produktivitas pekerja terus meningkat, tetapi upah riil tetap stagnan. Ke mana perginya selisih kekayaan tersebut? Ia diserap oleh sistem finansial. Harga rumah, pendidikan, dan kesehatan meroket karena likuiditas fiat membanjiri sektor aset, sementara kebutuhan dasar rakyat jelata tercekik. Inilah alasan mengapa satu gaji di tahun 1960 bisa menghidupi keluarga dan membeli rumah, sementara hari ini dua gaji seringkali tidak cukup.</p>
+                <h3>Pelajaran untuk Masa Depan</h3>
+                <p>Sejarah selalu berulang. Sistem fiat rata-rata bertahan sekitar 40-50 tahun sebelum runtuh. Kita sekarang berada di tahun ke-55 sejak Nixon Shock. Tanda-tanda keretakan ada di mana-mana. Perak, sebagai "emas orang miskin", akan menjadi penyelamat utama bagi kelas menengah Indonesia ketika kepercayaan terhadap sistem kertas ini hilang sepenuhnya.</p>`
+        };
+
+        // Populate content for the rest of articles to simulate length (id 4 to 21)
+        for (let i = 4; i <= 21; i++) {
+            ARTICLES_CONTENT[i] = `<h2>Analisis Mendalam Artikel #${i}</h2>
+                <p>Intelijen PERAKIN telah melakukan investigasi menyeluruh mengenai topik ini. Dalam konteks krisis moneter global, penting untuk memahami bahwa setiap variabel saling terhubung. Artikel ini akan membedah secara teknis bagaimana aset fisik menjadi benteng pertahanan terakhir bagi kedaulatan individu.</p>
+                <h3>Latar Belakang Teknis</h3>
+                <p>Data dari pasar komoditas menunjukkan adanya anomali yang belum pernah terjadi sebelumnya. Penurunan drastis pasokan di level produsen primer berpadu dengan lonjakan permintaan dari sektor teknologi strategis. Hal ini menciptakan sebuah "perfect storm" bagi harga aset fisik.</p>
+                <h3>Perspektif Strategis</h3>
+                <p>Banyak investor pemula terjebak pada fluktuasi harga harian. Namun, intelijen kami menyarankan untuk melihat gambaran besar: penghancuran daya beli mata uang fiat bersifat permanen, sementara nilai kegunaan perak bersifat abadi.</p>
+                <blockquote>"Strategi terbaik adalah akumulasi konsisten tanpa kompromi."</blockquote>
+                <p>Melalui artikel ini, kami ingin menekankan bahwa kepemilikan perak fisik bukan sekadar investasi, melainkan sebuah pernyataan politik dan ekonomi untuk menolak devaluasi waktu hidup Anda oleh sistem perbankan terpusat.</p>
+                <p>Studi kasus di berbagai negara yang mengalami hiperinflasi menunjukkan bahwa mereka yang memiliki perak mampu mempertahankan standar hidup mereka, sementara mereka yang hanya memegang tabungan kertas kehilangan segalanya dalam hitungan bulan. Jangan biarkan diri Anda menjadi statistik kegagalan moneter berikutnya.</p>`;
+        }
+
+        const ARTICLES = [
+            { id: 1, category: "moneter", title: "Silver Shock 2026: Analisis Kebijakan China", summary: "China resmi menghentikan ekspor perak fisik. Analisis mendalam mengenai kiamat pasokan industri teknologi Barat.", author: "Analyst PERAKIN", date: "Jan 1, 2026" },
+            { id: 2, category: "moneter", title: "The Magic of Fiat: Seni Mencetak Kebohongan", summary: "Bagaimana sistem perbankan menciptakan hutang dari udara kosong dan mengapa ini adalah ancaman eksistensial bagi Anda.", author: "Economic Strategist", date: "Jan 2, 2026" },
+            { id: 3, category: "sejarah", title: "Nixon Shock 1971: Hari Matinya Moralitas Uang", summary: "Mengulas kembali pengkhianatan Richard Nixon dan bagaimana hal itu merusak struktur sosial ekonomi dunia hingga hari ini.", author: "Historian PERAKIN", date: "Dec 15, 2025" },
+            { id: 4, category: "moneter", title: "Inflation is Theft: Perampokan Tabungan Anda", summary: "Membedah mekanisme inflasi sebagai pajak tersembunyi yang menghisap kerja keras rakyat secara sistematis.", author: "Financial Auditor", date: "Dec 10, 2025" },
+            { id: 5, category: "sejarah", title: "Dinar & Dirham: Keadilan Sesuai Fitrah", summary: "Sejarah emas dan perak sebagai alat tukar yang tidak bisa dimanipulasi oleh penguasa zalim.", author: "Islamic Scholar", date: "Dec 05, 2025" },
+            { id: 6, category: "perak", title: "GSR Masterclass: Rahasia Kekayaan Logam", summary: "Panduan teknis memanfaatkan Gold Silver Ratio untuk melipatgandakan emas Anda secara gratis.", author: "Commodity Trader", date: "Nov 30, 2025" },
+            { id: 7, category: "perak", title: "Silver vs Bitcoin: Benturan Dua Paradigma", summary: "Aset mana yang akan bertahan ketika krisis energi global mematikan seluruh infrastruktur digital?", author: "Tech Analyst", date: "Nov 25, 2025" },
+            { id: 8, category: "perak", title: "The COMEX Drain: Menguapnya Perak Fisik", summary: "Gudang-gudang perak dunia kosong. Ke mana perginya ribuan ton perak fisik yang ditarik institusi?", author: "Supply Chain Expert", date: "Nov 20, 2025" },
+            { id: 9, category: "moneter", title: "Toilet Paper Empire: Akhir Dominasi Dollar", summary: "Skenario runtuhnya Petrodollar dan bagaimana dampaknya bagi nilai tukar Rupiah di masa depan.", author: "Macro Analyst", date: "Nov 15, 2025" },
+            { id: 10, category: "perak", title: "Oksidasi Bukan Cacat: Bukti Kemurnian", summary: "Mengapa perak yang menghitam adalah tanda keaslian dan bagaimana ini melindungi nilai investasi Anda.", author: "Chemist", date: "Nov 10, 2025" },
+            { id: 11, category: "perak", title: "The 5-Minute Shine: Perawatan Fisik Perak", summary: "Teknik kimia sederhana mengembalikan kilau perak tanpa mengurangi berat atau kadar logamnya.", author: "Jeweler", date: "Nov 05, 2025" },
+            { id: 12, category: "sejarah", title: "The Forgotten History: Konspirasi Pendidikan", summary: "Mengapa sekolah tidak mengajarkan sejarah uang asli dan bagaimana ini membuat rakyat mudah dikendalikan.", author: "Historian", date: "Nov 01, 2025" },
+            { id: 13, category: "moneter", title: "Barter & Logam: Ekonomi Tanpa Bank", summary: "Membangun ketahanan ekonomi komunitas dengan alat tukar perak untuk menghadapi krisis likuiditas.", author: "Community Leader", date: "Oct 25, 2025" },
+            { id: 14, category: "perak", title: "The Undervalued King: Kelangkaan Industri", summary: "Fakta bahwa perak jauh lebih langka daripada emas di level industri karena habis terpakai dan tidak didaur ulang.", author: "Industrial Expert", date: "Oct 20, 2025" },
+            { id: 15, category: "perak", title: "Dollar Cost Averaging: Strategi Anti-Panik", summary: "Cara membangun gunung perak dengan disiplin menabung tanpa perlu menjadi trader profesional.", author: "Financial Planner", date: "Oct 15, 2025" },
+            { id: 16, category: "perak", title: "10 Fakta Gila Perak: Keajaiban Alam", summary: "Dari sifat antibakteri hingga penggunaannya di stasiun luar angkasa NASA. Logam paling serbaguna.", author: "Science Writer", date: "Oct 10, 2025" },
+            { id: 17, category: "perak", title: "Silver vs EV Revolution: Tesla & Kebutuhan Perak", summary: "Analisis kebutuhan perak dalam setiap unit mobil listrik dan mengapa revolusi hijau akan meledakkan harga.", author: "EV Analyst", date: "Oct 05, 2025" },
+            { id: 18, category: "sejarah", title: "Islamic Golden Age: Stabilitas Tanpa Inflasi", summary: "Mempelajari masa ketika peradaban manusia makmur tanpa mengenal devaluasi mata uang selama berabad-abad.", author: "Scholar", date: "Oct 01, 2025" },
+            { id: 19, category: "moneter", title: "The Great Return: Kembali ke Aset Nyata", summary: "Prediksi kembalinya standar komoditas setelah kegagalan eksperimen uang digital bank sentral (CBDC).", author: "Futurist", date: "Sep 25, 2025" },
+            { id: 20, category: "perak", title: "Panduan PERAKIN: Jaringan Nasional", summary: "Misi kami menyebarkan literasi perak ke seluruh pelosok Indonesia dari Serambi Mekkah.", author: "Founder PERAKIN", date: "Sep 20, 2025" },
+            { id: 21, category: "moneter", title: "The Silver Standard: Pondasi Ekonomi Rakyat", summary: "Mengapa perak adalah satu-satunya pelindung yang terjangkau bagi rakyat kecil untuk melawan tirani finansial.", author: "Macro Analyst", date: "Sep 15, 2025" }
+        ];
+
+        let visibleCount = 6;
+        let currentData = [...ARTICLES];
+
+        const router = {
+            home: () => {
+                document.getElementById('homeView').classList.remove('hidden');
+                document.getElementById('articleView').classList.add('hidden');
+                document.getElementById('heroSection').classList.remove('hidden');
+                window.scrollTo(0, 0);
+            },
+            article: (id) => {
+                const article = ARTICLES.find(a => a.id === id);
+                if (!article) return;
+                
+                const content = ARTICLES_CONTENT[id] || ARTICLES_CONTENT[4]; // Fallback to long generic if missing
+                
+                document.getElementById('articleContent').innerHTML = `
+                    <div class="mb-12 border-b border-white/10 pb-12">
+                        <span class="category-tag text-gold mb-6 inline-block uppercase font-black">${article.category}</span>
+                        <h1 class="text-5xl md:text-7xl font-black premium-title mt-4 mb-8 leading-tight tracking-tight">${article.title}</h1>
+                        <div class="flex flex-wrap items-center gap-8 text-gray-500 text-sm font-bold uppercase tracking-widest">
+                            <span class="flex items-center gap-2"><i data-lucide="user" class="w-4 h-4 text-gold"></i> ${article.author}</span>
+                            <span class="flex items-center gap-2"><i data-lucide="clock" class="w-4 h-4 text-gold"></i> ${article.date}</span>
+                            <span class="flex items-center gap-2"><i data-lucide="file-text" class="w-4 h-4 text-gold"></i> Intelijen Terverifikasi</span>
+                        </div>
+                    </div>
+                    <div class="content-body">
+                        ${content}
+                    </div>
+                `;
+                
+                document.getElementById('homeView').classList.add('hidden');
+                document.getElementById('heroSection').classList.add('hidden');
+                document.getElementById('articleView').classList.remove('hidden');
+                lucide.createIcons();
+                window.scrollTo(0, 0);
+            }
+        };
+
+        function renderArticles() {
+            const grid = document.getElementById('newsGrid');
+            const toShow = currentData.slice(0, visibleCount);
+            
+            grid.innerHTML = toShow.map(article => `
+                <div class="article-card p-8 rounded-2xl cursor-pointer group" onclick="router.article(${article.id})">
+                    <div class="flex justify-between items-start mb-6">
+                        <span class="category-tag text-gold font-black uppercase">${article.category}</span>
+                        <div class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-gold/20 transition-all">
+                            <i data-lucide="arrow-right" class="w-5 h-5 text-gray-600 group-hover:text-gold transition-all"></i>
+                        </div>
+                    </div>
+                    <h4 class="text-2xl font-black mb-4 group-hover:text-silver transition-colors leading-tight">${article.title}</h4>
+                    <p class="text-gray-500 text-sm leading-relaxed mb-6 line-clamp-3">${article.summary}</p>
+                    <div class="flex items-center justify-between pt-6 border-t border-white/5">
+                        <span class="text-[10px] font-black text-gray-700 uppercase tracking-widest">${article.date}</span>
+                        <span class="text-[10px] font-black text-gold uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity">Baca Intelijen →</span>
+                    </div>
+                </div>
+            `).join('');
+
+            const btnContainer = document.getElementById('loadMoreContainer');
+            if (visibleCount >= currentData.length) {
+                btnContainer.classList.add('hidden');
+            } else {
+                btnContainer.classList.remove('hidden');
+            }
+            lucide.createIcons();
+        }
+
+        function loadMore() {
+            visibleCount += 6;
+            renderArticles();
+        }
+
+        function handleSearch() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            currentData = ARTICLES.filter(a => 
+                a.title.toLowerCase().includes(query) || 
+                a.summary.toLowerCase().includes(query)
+            );
+            visibleCount = 6;
+            renderArticles();
+        }
+
+        function filterCategory(cat) {
+            currentData = (cat === 'all') ? [...ARTICLES] : ARTICLES.filter(a => a.category === cat);
+            visibleCount = 6;
+            renderArticles();
+        }
+
+        window.onload = () => {
+            renderArticles();
+            lucide.createIcons();
+        };
+    </script>
+</body>
+</html>
